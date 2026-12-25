@@ -1,228 +1,292 @@
 import streamlit as st
-import pandas as pd
-
-from db_connection import (
-    get_database,
-    get_collection_count,
-    get_total_documents
-)
-
-
-# ---------------- PAGE CONFIGURATION ----------------
 
 st.set_page_config(
-    page_title="Grand Horizon Hotel",
+    page_title="Grand Horizon | DB Project",
     page_icon="🏨",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"
 )
 
+# Hide default Streamlit navigation on the landing page
+st.markdown("""
+<style>
+[data-testid="stSidebar"] {
+    display: none;
+}
 
-# ---------------- CUSTOM CSS ----------------
+[data-testid="stHeader"] {
+    background: transparent !important;
+}
 
-def load_css():
-    try:
-        with open("assets/style.css", "r", encoding="utf-8") as file:
-            st.markdown(
-                f"<style>{file.read()}</style>",
-                unsafe_allow_html=True
-            )
-    except FileNotFoundError:
-        st.warning("Style file not found. Default styling is active.")
+#MainMenu, footer {
+    visibility: hidden;
+}
 
+.stApp {
+    background: #102D38;
+}
 
-load_css()
+.block-container {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    max-width: 1250px;
+}
 
+/* Background animation */
+.landing {
+    position: relative;
+    overflow: hidden;
+    min-height: 650px;
+    padding: 55px 35px;
+    border-radius: 24px;
+    background:
+        radial-gradient(ellipse at 15% 20%, #397184 0%, transparent 40%),
+        radial-gradient(ellipse at 85% 80%, #795C3B 0%, transparent 35%),
+        linear-gradient(135deg, #102D38, #183F4C 55%, #102630);
+    color: white;
+    text-align: center;
+    animation: fadeIn 1.5s ease;
+}
 
-# ---------------- DATABASE CONNECTION ----------------
+.landing::before,
+.landing::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(215,174,67,0.25);
+    border-radius: 50%;
+    width: 420px;
+    height: 420px;
+    animation: float 9s ease-in-out infinite;
+}
 
-db = get_database()
+.landing::before {
+    top: -230px;
+    left: -150px;
+}
 
+.landing::after {
+    bottom: -270px;
+    right: -130px;
+    animation-delay: 2s;
+}
 
-# ---------------- SIDEBAR ----------------
+.content {
+    position: relative;
+    z-index: 2;
+}
 
-with st.sidebar:
-    st.markdown("# GRAND HORIZON")
-    st.caption("HOTEL MANAGEMENT SYSTEM")
+.eyebrow {
+    color: #E4C879;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    animation: reveal 1.5s ease;
+}
 
-    st.divider()
+.hotel-icon {
+    font-size: 55px;
+    margin: 24px 0 10px;
+    animation: float 4s ease-in-out infinite;
+}
 
-    st.markdown("### Navigation")
+.brand {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 7vw, 72px);
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: #FFFFFF;
+    margin: 10px 0;
+    animation: reveal 1.8s ease;
+}
 
-    st.page_link("app.py", label="Dashboard", icon="🏠")
-    st.page_link(
-        "pages/2_Guest_Management.py",
-        label="Guest Management",
-        icon="👥"
-    )
-    st.page_link(
-        "pages/3_Reservations.py",
-        label="Reservations",
-        icon="📅"
-    )
-    st.page_link(
-        "pages/4_Room_Management.py",
-        label="Room Management",
-        icon="🛏️"
-    )
-    st.page_link(
-        "pages/5_Service_Requests.py",
-        label="Service Requests",
-        icon="🛎️"
-    )
-    st.page_link(
-        "pages/6_Reports.py",
-        label="Reports & Analytics",
-        icon="📊"
-    )
+.gold-line {
+    width: 120px;
+    height: 2px;
+    margin: 22px auto;
+    background: #D7AE43;
+    animation: expand 2s ease;
+}
 
-    st.divider()
+.subtitle {
+    color: #E8D6A5;
+    font-size: 17px;
+    letter-spacing: 4px;
+    font-weight: 600;
+}
 
-    st.caption("Semester Project · Database Management System")
+.description {
+    color: #D5E3E7;
+    font-size: 14px;
+    margin-top: 15px;
+}
 
+.info-panel {
+    margin: 40px auto 10px;
+    max-width: 900px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 18px;
+    padding: 25px;
+    backdrop-filter: blur(8px);
+    animation: reveal 2.2s ease;
+}
 
-# ---------------- DASHBOARD HEADER ----------------
+.info-heading {
+    color: #D7AE43;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
 
-st.title("Hotel Dashboard")
-st.write(
-    "Welcome to Grand Horizon Hotel Management System."
-)
+.info-name {
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+}
 
-st.divider()
+.info-detail {
+    color: #D2E0E5;
+    font-size: 12px;
+    margin-top: 5px;
+}
 
+.footer-note {
+    color: #B9CDD3;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 25px;
+}
 
-# ---------------- DATABASE STATUS ----------------
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
 
-if db is not None:
+@keyframes reveal {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
 
-    st.success("MongoDB Connected Successfully")
+@keyframes expand {
+    from {width: 0;}
+    to {width: 120px;}
+}
 
-    collection_count = get_collection_count(db)
-    total_documents = get_total_documents(db)
+@keyframes float {
+    0%, 100% {transform: translateY(0);}
+    50% {transform: translateY(15px);}
+}
 
-    # Live collection counts
-    guests = db.guests.count_documents({})
-    reservations = db.reservations.count_documents({})
-    rooms = db.rooms.count_documents({})
-    service_requests = db.serviceRequests.count_documents({})
+/* Explore button */
+.stButton > button {
+    background: #D7AE43 !important;
+    color: #183F4C !important;
+    border: none !important;
+    border-radius: 30px !important;
+    padding: 12px 35px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
 
-    # ---------------- METRIC CARDS ----------------
-
-    col1, col2, col3, col4 = st.columns(4)
-
-    col1.metric("Total Collections", collection_count)
-    col2.metric("Total Records", f"{total_documents:,}")
-    col3.metric("Total Guests", guests)
-    col4.metric("Reservations", reservations)
-
-    st.divider()
-
-    # ---------------- SECOND SECTION ----------------
-
-    st.subheader("Hotel Overview")
-
-    left, right = st.columns(2)
-
-    with left:
-        st.markdown("#### Room Management")
-
-        st.metric("Total Rooms", rooms)
-
-        room_status = list(
-            db.rooms.aggregate([
-                {
-                    "$group": {
-                        "_id": "$roomStatus",
-                        "total": {"$sum": 1}
-                    }
-                },
-                {"$sort": {"_id": 1}}
-            ])
-        )
-
-        if room_status:
-            room_df = pd.DataFrame(room_status)
-            room_df.columns = ["Room Status", "Total Rooms"]
-            st.dataframe(
-                room_df,
-                use_container_width=True,
-                hide_index=True
-            )
-        else:
-            st.info("No room data available.")
-
-    with right:
-        st.markdown("#### Service Requests")
-
-        st.metric("Total Service Requests", service_requests)
-
-        request_status = list(
-            db.serviceRequests.aggregate([
-                {
-                    "$group": {
-                        "_id": "$requestStatus",
-                        "total": {"$sum": 1}
-                    }
-                },
-                {"$sort": {"_id": 1}}
-            ])
-        )
-
-        if request_status:
-            request_df = pd.DataFrame(request_status)
-            request_df.columns = ["Request Status", "Total Requests"]
-            st.dataframe(
-                request_df,
-                use_container_width=True,
-                hide_index=True
-            )
-        else:
-            st.info("No service request data available.")
-
-    st.divider()
-
-    # ---------------- COLLECTION INFORMATION ----------------
-
-    with st.expander("View Database Collections"):
-
-        collections = sorted(db.list_collection_names())
-
-        collection_data = []
-
-        for name in collections:
-            collection_data.append({
-                "Collection Name": name,
-                "Documents": db[name].count_documents({})
-            })
-
-        if collection_data:
-            collection_df = pd.DataFrame(collection_data)
-
-            st.dataframe(
-                collection_df,
-                use_container_width=True,
-                hide_index=True
-            )
-
-else:
-    st.error(
-        "Unable to connect to MongoDB. "
-        "Please make sure MongoDB Server is running."
-    )
+.stButton > button:hover {
+    background: #F0D17A !important;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(215,174,67,0.25);
+}
+</style>
+""", unsafe_allow_html=True)
 
 
-# ---------------- FOOTER ----------------
+# LANDING PAGE
+st.html("""
+<div class="landing">
+  <div class="content">
 
-st.divider()
-
-st.markdown(
-    """
-    <div style="text-align:center; padding:15px;">
-        <p>Semester Project · Database Management System</p>
-        <p>Developed by Uswa Minael & Maheen Akbar</p>
-        <p>Roll No: FA25-BDS-050 · FA25-BDS-025</p>
-        <small>Grand Horizon Hotel Management System</small>
+    <div class="eyebrow">
+      COMSATS UNIVERSITY ISLAMABAD
     </div>
-    """,
-    unsafe_allow_html=True
-)
+
+    <div class="hotel-icon">🏨</div>
+
+    <div class="brand">
+      GRAND HORIZON
+    </div>
+
+    <div class="gold-line"></div>
+
+    <div class="subtitle">
+      HOTEL MANAGEMENT SYSTEM
+    </div>
+
+    <div class="description">
+      A Database System Project
+    </div>
+
+    <div class="info-panel">
+
+      <div class="info-heading">PROJECT DEVELOPED BY</div>
+
+      <div style="display:flex; justify-content:center;
+                  gap:70px; flex-wrap:wrap;">
+
+        <div>
+          <div class="info-name">Uswa Minael</div>
+          <div class="info-detail">FA25-BDS-050</div>
+        </div>
+
+        <div>
+          <div class="info-name">Maheen Akbar</div>
+          <div class="info-detail">FA25-BDS-025</div>
+        </div>
+
+      </div>
+
+      <div class="gold-line"></div>
+
+      <div class="info-heading">PROJECT INSTRUCTORS</div>
+
+      <div style="display:flex; justify-content:center;
+                  gap:70px; flex-wrap:wrap;">
+
+        <div>
+          <div class="info-name">Dr. Nusrat Shaheen</div>
+          <div class="info-detail">Theory Instructor</div>
+        </div>
+
+        <div>
+          <div class="info-name">Ms. Nazish Bashir</div>
+          <div class="info-detail">Lab Instructor</div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="footer-note">
+      DEPARTMENT OF COMPUTER SCIENCE
+      &nbsp; | &nbsp;
+      DATABASE SYSTEMS
+    </div>
+
+  </div>
+</div>
+""")
+
+
+# PROJECT ENTRY BUTTON
+st.write("")
+
+left, center, right = st.columns([1, 1, 1])
+
+with center:
+    if st.button("EXPLORE PROJECT  →", use_container_width=True):
+        st.switch_page("pages/1_Dashboard.py")
+
+st.markdown("""
+<p style="text-align:center; color:#B9CDD3;
+font-size:11px; margin-top:18px;">
+A complete database-driven hotel management solution
+</p>
+""", unsafe_allow_html=True)
