@@ -1,0 +1,16 @@
+"ROOM_TYPE_ID","TYPE_NAME","DESCRIPTION","CAPACITY","BASE_PRICE"
+1,"Standard Single","Single bed room",1,5000
+2,"Standard Double","Double bed room",2,7000
+3,"Deluxe King","Deluxe room with king bed",2,12000
+4,"Deluxe Twin","Deluxe room with twin beds",2,12500
+5,"Executive Suite","Executive suite with lounge",2,18000
+6,"Family Room","Room suitable for families",4,15000
+7,"Presidential Suite","Luxury presidential suite",4,35000
+8,"Junior Suite","Compact luxury suite",2,16000
+9,"Business Room","Room with business workspace",2,11000
+10,"Garden View","Room with garden view",2,13000
+11,"City View","Room with city view",2,13500
+12,"Premium King","Premium king bedroom",2,17000
+13,"Connecting Room","Connecting family rooms",4,20000
+14,"Accessible Room","Accessible guest room",2,9000
+15,"Luxury Suite","High-end luxury suite",3,28000

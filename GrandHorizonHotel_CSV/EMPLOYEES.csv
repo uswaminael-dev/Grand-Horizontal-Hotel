@@ -1,0 +1,16 @@
+"EMPLOYEE_ID","DEPARTMENT_ID","MANAGER_ID","FIRST_NAME","LAST_NAME","JOB_TITLE","EMAIL","SALARY"
+201,15,,"Omar","Ahmed","General Manager","omar201@grandhorizon.example",180000
+202,1,201,"Sara","Khan","Receptionist","sara202@grandhorizon.example",55000
+203,2,201,"Ali","Raza","Housekeeping Supervisor","ali203@grandhorizon.example",65000
+204,3,201,"Fatima","Malik","Restaurant Manager","fatima204@grandhorizon.example",85000
+205,4,201,"Hamza","Iqbal","HR Officer","hamza205@grandhorizon.example",60000
+206,5,201,"Ayesha","Sheikh","Accountant","ayesha206@grandhorizon.example",70000
+207,6,201,"Bilal","Hussain","Security Officer","bilal207@grandhorizon.example",45000
+208,7,201,"Noor","Fatima","Maintenance Officer","noor208@grandhorizon.example",50000
+209,8,201,"Hassan","Ali","Marketing Officer","hassan209@grandhorizon.example",65000
+210,9,201,"Mariam","Shah","IT Support Officer","mariam210@grandhorizon.example",75000
+211,10,201,"Daniyal","Khan","Sales Executive","daniyal211@grandhorizon.example",55000
+212,11,201,"Amna","Ahmed","Chef","amna212@grandhorizon.example",60000
+213,12,201,"Zainab","Raza","Laundry Officer","zainab213@grandhorizon.example",40000
+214,13,201,"Usman","Malik","Customer Relations Officer","usman214@grandhorizon.example",50000
+215,14,201,"Hira","Sheikh","Procurement Officer","hira215@grandhorizon.example",58000
