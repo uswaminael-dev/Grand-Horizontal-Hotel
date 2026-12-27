@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 
+=======
+>>>>>>> c537e3b0c7b66e73f1ee42f05860c304dd967e1f
 -- =====================================================
 -- GRAND HORIZON HOTEL
 -- STEP 17: TRANSACTION MANAGEMENT
