@@ -1,6 +1,15 @@
+
+
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+
+from auth import require_login
+require_login()
+
+if st.session_state.role != "Manager":
+    st.error("Access denied. Manager only.")
+    st.stop()
 
 from db_connection import get_database
 

@@ -1,3 +1,5 @@
+
+
 import streamlit as st
 
 st.set_page_config(
@@ -6,6 +8,9 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed"
 )
+
+from auth import require_login
+require_login()
 
 # Hide default Streamlit navigation on the landing page
 st.markdown("""

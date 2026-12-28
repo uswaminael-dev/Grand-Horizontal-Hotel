@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 
@@ -8,6 +9,9 @@ st.set_page_config(
     page_icon="🛏️",
     layout="wide"
 )
+
+from auth import require_login
+require_login()
 
 from theme import apply_theme
 
