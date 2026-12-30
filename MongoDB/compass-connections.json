@@ -1,0 +1,27 @@
+{
+  "type": "Compass Connections",
+  "version": {
+    "$numberInt": "1"
+  },
+  "connections": [
+    {
+      "id": "7c9623dd-5905-4326-907a-a6aa83e7f4a2",
+      "lastUsed": {
+        "$date": {
+          "$numberLong": "1798646862268"
+        }
+      },
+      "favorite": {
+        "name": "database-project",
+        "color": "color1"
+      },
+      "savedConnectionType": "recent",
+      "connectionOptions": {
+        "connectionString": "mongodb://localhost:27017/",
+        "oidc": {}
+      }
+    }
+  ],
+  "folders": [],
+  "folderAssignments": {}
+}
